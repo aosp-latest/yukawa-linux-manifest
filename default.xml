@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <manifest>
-  <remote  name="aosp" fetch=".." review="https://android-review.googlesource.com/" />
+  <remote name="aosp"
+    fetch="https://android.googlesource.com/"
+    review="https://android-review.googlesource.com/" />
+  <remote name="gitlab" fetch="https://gitlab.baylibre.com/baylibre/amlogic/atv/" />
   <default revision="main-kernel-2025" remote="aosp" sync-j="4" />
-
   <superproject name="kernel/superproject" remote="aosp" revision="common-android16-6.12" />
 
   <project path="build/kernel" name="kernel/build" groups="ddk" >
@@ -75,4 +77,9 @@
   <project path="external/rust/crates/zune-inflate" name="platform/external/rust/crates/zune-inflate" />
   <project path="prebuilts/fuchsia_sdk" name="platform/prebuilts/fuchsia_sdk" clone-depth="1" revision="gbl-android16"/>
   <project path="system/core" name="platform/system/core" />
+
+  <remove-project name="kernel/common" />
+  <project path="common" name="linux" remote="gitlab" revision="integ/amlogic-android16-6.12" />
+
+  <project path="yukawa-device" name="aosp/kernel/yukawa-device" remote="gitlab" revision="common-android16-6.12" />
 </manifest>

@@ -79,6 +79,13 @@
   <project path="system/core" name="platform/system/core" />
 
   <remove-project name="kernel/common" />
+  <remove-project name="kernel/build" />
+
+  <project path="build/kernel" name="aosp/kernel/build" remote="gitlab">
+    <linkfile src="kleaf/bazel.sh" dest="tools/bazel" />
+    <linkfile src="kleaf/bzlmod/bazel.MODULE.bazel" dest="MODULE.bazel" />
+    <linkfile src="kleaf/bzlmod/bazel.WORKSPACE.bzlmod" dest="WORKSPACE.bzlmod" />
+  </project>
   <project path="common" name="linux" remote="gitlab" revision="integ/amlogic-android16-6.12" />
 
   <project path="yukawa-device" name="aosp/kernel/yukawa-device" remote="gitlab" revision="common-android16-6.12" />
